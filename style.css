@@ -48,7 +48,7 @@ header, .text, .path h2, .path ol, .turn-text, .about, #practice, .still { posit
 header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--gutter) }
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500 }
 header .me { font-weight: 700; white-space: nowrap }
-nav .dab { margin: 0 6px 0 10px }
+nav .dab { --dab: var(--red); margin: 0 6px 0 10px; color: #fff }
 nav { display: flex; gap: clamp(14px, 2.6vw, 36px) }
 
 .name { height: clamp(250px, min(54vh, 42vw), 680px); display: grid; place-items: center }
@@ -75,7 +75,7 @@ nav { display: flex; gap: clamp(14px, 2.6vw, 36px) }
 .dab { --dab: var(--yellow); position: relative; isolation: isolate; color: var(--ink); text-decoration: none }
 .dab::before { content: ''; position: absolute; z-index: -1; inset: 4px -13px 3px -11px; background: var(--dab); -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='2.7' d='M7.4 2.6Q50 2.3 88.1 2.1M5.5 4.5Q50 4.5 87.7 3.9M4.3 6.4Q50 4.6 92.3 5.9M5.3 8.3Q50 8.9 91.2 7.7M4.7 10.3Q50 7.9 95.0 9.1M2.4 12.2Q50 9.9 90.4 11.2M4.0 14.1Q50 12.1 95.5 13.3M4.1 16.0Q50 15.7 93.8 15.2M5.1 17.9Q50 17.4 96.3 16.9M3.3 19.8Q50 18.2 96.1 19.3M4.0 21.7Q50 20.4 89.4 21.3M3.5 23.7Q50 23.3 92.7 22.9M4.7 25.6Q50 24.7 89.7 24.6M8.0 27.5Q50 26.3 88.0 26.9M6.0 29.4Q50 28.7 88.7 28.6'/%3E%3Cpath stroke-width='.8' d='M89.8 7L97.9 6M90.9 13L97.8 12M90.6 20L97.7 19M89.7 25L97.9 24'/%3E%3C/g%3E%3C/svg%3E") }
-.links a:nth-child(even)::before, dl div:nth-child(even) .dab::before { transform: scaleY(-1) }
+.links a:nth-child(even)::before { transform: scaleY(-1) }
 .turn button.dab, footer button.dab { --dab: var(--ink); color: #fff }
 button.dab::before { inset: 2px -4px }
 .turn a.dab, footer a.dab { --dab: #fff; color: var(--ink) }
@@ -103,11 +103,9 @@ footer .way svg { height: 100% }
 
 .kit { padding-top: 60px }
 dl { display: grid; gap: 13px; margin-top: 30px; font-size: 16px; line-height: 1.55 }
-dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 5px 16px }
-dt { place-self: start; margin-left: 11px; font-weight: 700; white-space: nowrap }
-dt.dab { --dab: var(--c) }
-dt.dab::before { inset: -2px -18px -2px -11px }
-dt.red, dt.sumi { color: #fff }
+dl div { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 0 16px }
+dt { position: relative; padding-left: 26px; font-weight: 700 }
+dt::before { content: ''; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--c) }
 
 .turn { display: grid; grid-template: 'words sheet' auto 'about sheet' 1fr / minmax(300px, 1fr) minmax(0, 1.7fr); gap: 26px clamp(28px, 5vw, 88px); padding: clamp(110px, 19vh, 190px) var(--gutter); background: var(--yellow) }
 .turn-text { grid-area: words }
@@ -138,7 +136,7 @@ footer :focus-visible { outline-color: #fff }
 .mail .dab::before { inset: 0 -13% 0 -5% }
 
 @media (min-width: 761px) and (max-width: 1100px) { footer .row .text { padding-top: 150px } }
-@media (max-width: 1279px) { dl { gap: 18px } dl div { grid-template-columns: minmax(0, 1fr) } dd { padding-left: 11px } }
+@media (max-width: 1100px) { dl div { grid-template-columns: minmax(0, 1fr) } dd { padding-left: 26px } }
 @media (max-width: 760px) {
   body { font-size: 17px }
   header { padding-block: 8px }
