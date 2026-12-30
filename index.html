@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agnish Bangal, AI engineer</title>
+<meta name="description" content="AI engineer at Mercedes-Benz India who learns fast and builds the whole thing, from model to app.">
+<meta property="og:title" content="Agnish Bangal, AI engineer">
+<meta property="og:description" content="One stroke of a brush writes my name, then paints its way down the whole page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agnish-bangal.vercel.app/">
+<meta property="og:image" content="https://agnish-bangal.vercel.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name agnish in one brushstroke that loops round and paints a blossom in six colours.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://agnish-bangal.vercel.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+<script src="brush.js" defer></script>
+</head>
+<body>
+<div class="page" id="top">
+<div id="paper" aria-hidden="true"></div>
+<a class="skip" href="#work">Skip to work</a>
+
+<header>
+  <a class="me" href="#top">Agnish Bangal</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+    <a href="Agnish-Bangal-Resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="name" id="name"><span class="still" aria-hidden="true">agnish</span></div>
+    <svg class="dot" id="dot" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-6-45C18-50 41-33 45-8 49 17 33 40 9 45-17 50-41 33-46 8-50-17-30-41-6-45z"/></svg>
+    <div class="row">
+      <div class="text">
+        <h1 id="headline">I’m Agnish, an AI engineer who learns fast and builds the whole thing.</h1>
+        <p>I work on the AI team at <span class="nb">Mercedes-Benz India</span> in Pune, where I build things like vision models, data tools and the apps around them.</p>
+        <p class="hint">My name is one stroke of the brush. Scroll, and it keeps going.</p>
+      </div>
+      <i class="way"></i>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="row flip title">
+      <div class="text">
+        <h2 id="work-title">What I’ve built</h2>
+        <p>The Mercedes-Benz projects are internal, so I describe what I did without screenshots or company data.</p>
+      </div>
+      <i class="way"></i>
+    </div>
+
+    <article class="row">
+      <div class="text">
+        <h3>A safety camera that runs on a phone</h3>
+        <p>An iPhone app that uses machine learning to watch factory walkways and raise an alert when something blocks them. I trained the vision model on a dataset labelled for the job, and it runs on the phone itself. The app follows each object over time and only warns when a rule is really broken. Faces are blurred in anything it saves. Built with one colleague.</p>
+        <p class="with">Built with Python, PyTorch, YOLO, Core ML and Swift at <span class="nb">Mercedes-Benz India</span></p>
+      </div>
+      <div class="way" data-paint="#4fb57e" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <circle class="green" cy="8" r="42"/>
+          <circle class="sumi" cy="8" r="18"/>
+          <circle class="white" cx="12" cy="-6" r="6"/>
+          <circle class="red" cx="98" cy="-74" r="11"/>
+          <path class="ink" d="M-120-56C-96-60-74-86-18-90 28-93 62-76 82-54 100-34 104-14 94 8 58-46-46-58-98 14-52 70 48 70 94 8 104 26 112 40 120 46"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row flip">
+      <div class="text">
+        <h3>A platform for deciding where to export</h3>
+        <p>A working prototype that compares destinations by cost, margin and three-year value. It runs about 1,000 simulated futures for each decision, so people see the risk and not just one number. I designed and built it alone, from the database to the dashboard.</p>
+        <p class="with">Built with React, TypeScript, Node.js and PostgreSQL at <span class="nb">Mercedes-Benz India</span></p>
+      </div>
+      <div class="way" data-paint="#ee8fa8" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <g class="map" transform="rotate(-14)">
+            <path class="pink" d="M-7 32-10 42-14 42-14 33-8 28zM55 44 53 43 57 33 61 29 69 17 68 23 62 37zM55 16 52 15 47 4 53 9zM62 11 58 12 58 6 63-2 64 0zM37-61 44-55 51-47 53-42 49-39 57-30 57-21 53-18 52-15 56-6 54-3 49-7 49-2 53 3 53 8 48 0 45-11 38-17 29-7 29 0 26 3 21-7 19-13 17-13 12-18 6-18-1-19-9-24-5-16 0-17 4-14 2-10-9-4-15-2-16-8-23-22-25-23-20-7-15 0-6-1-8 5-12 10-20 16-21 21-18 31-25 36-23 41-28 48-35 49-42 41-48 31-47 25-50 16-53 11-52 6-56 1-64 1-67-11-64-22-61-27-52-36-42-35-42-31-37-26-35-29-28-26-23-26-20-31-27-33-28-36-13-38-21-43-25-37-32-39-36-37-38-43-42-42-49-36-52-38-48-44-44-43-40-48-31-52-23-52-19-58-28-52-26-58-15-63-7-61-11-58 2-62 6-61 12-67 16-66 26-67z"/>
+            <path class="red" d="M-49.1-3.8L-56.5-17.2A8.5 8.5 0 1 1-41.7-17.2z"/><circle class="white" cx="-49.1" cy="-21.3" r="3.1"/>
+            <path class="red" d="M-2.3-16.2L-15.3-38.7A15 15 0 1 1 10.7-38.7z"/><circle class="white" cx="-2.3" cy="-46.2" r="5.4"/>
+            <path class="red" d="M48.1-10L40.6-23.4A8.5 8.5 0 1 1 55.5-23.4z"/><circle class="white" cx="48.1" cy="-27.5" r="3.1"/>
+          </g>
+          <path class="ink" d="M-120-58C-98-46-79.1-19.5-69.9 17.4C-60.2 56-21.2 79.5 17.4 69.9C37.8 64.8 46.5 29.4 36.9-9.2C27.3-47.8 2.9-74.9-17.4-69.9C-56-60.2-79.5-21.2-69.9 17.4C-68 24.9-35.2 23.2 3.4 13.6C42 4 62.2-6.6 69.9-17.4C79.5 21.2 56 60.2 17.4 69.9C-2.9 74.9-27.3 47.8-36.9 9.2C-46.5-29.4-37.8-64.8-17.4-69.9C21.2-79.5 60.2-56 69.9-17.4C78.1 15.6 100 30 104 60"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="text">
+        <h3>Bat AI, a set of writing and image tools</h3>
+        <p>My own web app. It writes articles, suggests titles, generates and edits images, and reviews resumes. It has sign-in, protected pages and a subscription flow in test mode.</p>
+        <p class="with">Built with React, Node.js, Tailwind and Clerk</p>
+        <p class="links"><a href="https://bat-ai-gamma.vercel.app">Open Bat AI</a> <a href="https://github.com/Agnish07/SaaS-App">Read the code</a></p>
+      </div>
+      <div class="way" data-paint="#f8b500" data-sharp data-loop aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <circle class="yellow" cx="46" cy="-38" r="62"/>
+          <path class="ink" d="M-112.3 -16.7C-99.4 -35.3 -80 -47.1 -59 -45.9C-43.6 -44 -32.2 -28.4 -22.7 -20.1L-27.3 -49.8L-12.9 -32.7L0.2 -34.3L10 -54.4L12.7 -24.4C20 -34.8 27.3 -52.7 41.7 -58.3C61.8 -64.6 83.5 -57.7 100.5 -42.8C85.5 -40.9 74.3 -24.4 78 5.4C64.5 -11.8 49.8 -8.1 45.1 15.2C33.9 1.4 21.3 6.7 16.4 28.2L3.5 46.8L-13.5 31.8C-23.5 12.2 -37 10.1 -44.5 26.2C-54.7 4.7 -69.9 4.7 -78.8 24.7C-82.4 -5.2 -97.3 -18.5 -112.3 -16.7C-134-4-108 82-30 90S84 92 120 76"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row flip">
+      <div class="text">
+        <h3>Reports that build and send themselves</h3>
+        <p>A daily pipeline that pulls quality data out of SAP, merges only what changed and keeps a backup of every run. A second tool checks how long supplier vehicles wait, flags the late ones and emails the team.</p>
+        <p class="with">Built with Python, Selenium, SAP and Power BI at <span class="nb">Mercedes-Benz India</span></p>
+      </div>
+      <div class="way" data-paint="#8f7fc0" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <path class="violet" d="M-72-50 96-62 104 50-64 62z"/>
+          <path class="ink" d="M-120-90-86-62 4 12 80-74-86-62-78 50 88 38 80-74C104-74 118-60 120-34"/>
+          <circle class="red" cx="4" cy="12" r="14"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="text">
+        <h3>A classifier that spots bias in news</h3>
+        <p>A personal project trained on AWS. It detects bias in news articles with 87% accuracy.</p>
+        <p class="with">Built with Python, scikit-learn, and AWS EC2 and S3</p>
+      </div>
+      <div class="way" data-paint="#d3381c" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <circle class="red" cx="-50" cy="2" r="40"/>
+          <circle class="blue" cx="50" cy="2" r="40"/>
+          <path class="ink" d="M-120-34C-108-30-100-20-92-4-88-28-72-42-50-42-26-42-6-24-6 2S-26 46-50 46-94 26-94 2-74-42-50-42C-30-42-16-34-8-18-4-26 4-26 8-18 16-34 30-42 50-42 74-42 94-24 94 2S74 46 50 46 6 26 6 2 26-42 50-42C72-42 88-28 92-4 98-18 108-22 120-14"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row flip">
+      <div class="text">
+        <h3>A shipment pipeline that answers questions</h3>
+        <p>It runs every day. It scrapes tracking data from the shipping line’s website, adds container data from the port and stores both. The team then gets one combined Excel report on a schedule. I also built a chatbot on top that works much like RAG: it looks up the matching records in the history and the latest files, then answers from them.</p>
+        <p class="with">Built with Python, Selenium, watchdog and Excel at <span class="nb">Mercedes-Benz India</span></p>
+      </div>
+      <div class="way" data-paint="#2792c3" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <path class="blue" d="M-80 18H88A84 84 0 0 1-80 18z"/>
+          <circle class="red" cx="76" cy="-70" r="15"/>
+          <path class="ink" d="M-120 22C-110 36-98 42-86 38S-62 26-50 0C-40-36-24-72-4-100 30-78 54-38 56-2 18 6-34 6-78 0-66 42-36 50 4 50 44 50 72 38 88-6 90 22 100 40 120 46"/>
+        </svg>
+      </div>
+    </article>
+  </section>
+
+  <section class="path" id="path" aria-labelledby="path-title">
+    <h2 id="path-title">How I got here</h2>
+    <div class="way range" data-paint="#d3381c" aria-hidden="true">
+      <i class="sun"></i>
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+        <path class="ink" d="M168 286C196 284 214 246 246 216 276 226 292 262 338 270 400 272 456 182 540 116 554 106 570 108 584 118 640 178 676 246 746 264 830 256 890 152 938 36 954 25 978 27 994 38 1036 142 1092 232 1200 262"/>
+      </svg>
+    </div>
+    <ol>
+      <li>
+        <h3>2022</h3>
+        <p>Started a computer science degree at VIT Chennai. I finished in 2026 with a CGPA of 8.53, and more than 400 LeetCode problems solved along the way.</p>
+      </li>
+      <li>
+        <h3>2025</h3>
+        <p>First internship, as a software engineer at Hindustan Aeronautics Limited. I built a live dashboard that shows engineering teams how their databases are doing.</p>
+      </li>
+      <li>
+        <h3>2026</h3>
+        <p>Joined the AI team at <span class="nb">Mercedes-Benz India</span> in May as a graduate trainee. I’ve worked on vision, language models, data pipelines and full-stack apps.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kit" aria-labelledby="kit-title">
+    <div class="row">
+      <div class="text">
+        <h2 id="kit-title">What I work with</h2>
+        <dl>
+          <div><dt class="red">Languages</dt><dd>Python, C++, SQL, TypeScript, JavaScript, Java, Swift</dd></div>
+          <div><dt class="yellow">AI / machine learning</dt><dd>PyTorch, YOLO (detection and segmentation), object tracking, Core ML, scikit-learn, NLP</dd></div>
+          <div><dt class="yellow">LLM applications</dt><dd>Text-to-SQL, local LLMs (llama.cpp), structured extraction, OpenAI, OpenRouter, Groq and Perplexity APIs</dd></div>
+          <div><dt class="blue">Data &amp; analytics</dt><dd>ETL pipelines, data validation, SAP extraction, Monte Carlo simulation, KPI tracking, Power BI</dd></div>
+          <div><dt class="green">Backend &amp; databases</dt><dd>Node.js, Express, FastAPI, Flask, Spring Boot, REST APIs, PostgreSQL, MySQL, Oracle, MongoDB</dd></div>
+          <div><dt class="green">Frontend &amp; mobile</dt><dd>React, Next.js, Redux Toolkit, TailwindCSS, Vite, Recharts, SwiftUI (iOS)</dd></div>
+          <div><dt class="violet">Automation</dt><dd>Selenium, Playwright, Power Automate, Power Apps, n8n, SharePoint and Outlook integration, VBScript</dd></div>
+          <div><dt class="violet">Cloud &amp; tools</dt><dd>AWS (EC2, S3), Docker, Vercel, Git</dd></div>
+          <div><dt class="sumi">Core CS</dt><dd>Data structures and algorithms, object-oriented programming, DBMS, operating systems, computer networks</dd></div>
+          <div><dt class="pink">Certified</dt><dd>Microsoft Azure AI Fundamentals; Database Structures and Management with MySQL (Meta, Coursera)</dd></div>
+        </dl>
+      </div>
+      <div class="way" data-paint="all" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <circle class="red" cy="-8" r="20"/>
+          <circle class="yellow" cy="-60" r="25"/>
+          <circle class="green" cx="49.5" cy="-24" r="25"/>
+          <circle class="blue" cx="30.6" cy="34" r="25"/>
+          <circle class="violet" cx="-30.6" cy="34" r="25"/>
+          <circle class="pink" cx="-49.5" cy="-24" r="25"/>
+          <path class="ink" d="M-120 88C-70 92-16 88 0 50C-5.5 63.4-18.8 72.1-33.3 71.7C-47.8 71.3-60.6 62-65.4 48.3C-70.2 34.6-66.1 19.4-55 10C-69.3 8.7-81.3-1.2-85.4-15C-89.4-28.8-84.6-43.7-73.3-52.5C-61.9-61.3-46.4-62.3-34-55C-37.4-69.1-31.8-83.9-19.9-92.1C-7.9-100.4 7.9-100.4 19.9-92.1C31.8-83.9 37.4-69.1 34-55C46.4-62.3 61.9-61.3 73.3-52.5C84.6-43.7 89.4-28.8 85.4-15C81.3-1.2 69.3 8.7 55 10C66.1 19.4 70.2 34.6 65.4 48.3C60.6 62 47.8 71.3 33.3 71.7C18.8 72.1 5.5 63.4 0 50C16 88 70 92 120 88"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="turn" aria-labelledby="turn-title">
+    <div class="turn-text">
+      <h2 id="turn-title">Your turn</h2>
+      <p>Here’s a clean sheet. Zen painters practise one circle in one stroke, the enso. Try yours, or draw anything you like. Slow strokes stay wet, fast ones run dry.</p>
+      <fieldset class="pots">
+        <legend>Dip the brush</legend>
+        <label><input type="radio" name="pot" value="#15191d" checked><span class="sumi">Black</span></label>
+        <label><input type="radio" name="pot" value="#d3381c"><span class="red">Red</span></label>
+        <label><input type="radio" name="pot" value="#f8b500"><span class="yellow">Yellow</span></label>
+        <label><input type="radio" name="pot" value="#4fb57e"><span class="green">Green</span></label>
+        <label><input type="radio" name="pot" value="#2792c3"><span class="blue">Blue</span></label>
+        <label><input type="radio" name="pot" value="#8f7fc0"><span class="violet">Violet</span></label>
+        <label><input type="radio" name="pot" value="#ee8fa8"><span class="pink">Pink</span></label>
+      </fieldset>
+      <p><button type="button" id="fresh">Fresh sheet</button></p>
+    </div>
+    <i class="way under"></i>
+    <canvas id="practice" role="img" aria-label="A sheet of paper you can paint on with a mouse or a finger"></canvas>
+    <div class="about">
+      <p>Japanese has a word for drawing without lifting the brush: <span lang="ja">一筆書き</span>, hitofudegaki. This whole page is one. The line is painted live as you scroll, with no libraries, and it picks up colour from whatever it crosses.</p>
+      <p class="links"><a href="https://github.com/Agnish07/portfolio-app">Read the code</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" aria-labelledby="contact-title">
+  <div class="row flip">
+    <div class="text">
+      <h2 id="contact-title">The line isn’t finished.</h2>
+      <p>If you have an idea, a question or a hard problem, I’d like to hear about it.</p>
+      <p class="mail"><a id="address" href="mailto:agnishbangalwork@gmail.com">agnishbangalwork@gmail.com</a></p>
+      <p><button type="button" id="copy">Copy address</button></p>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/agnish-bangal-8797a0271">LinkedIn</a>
+        <a href="https://github.com/Agnish07">GitHub</a>
+        <a href="https://leetcode.com/u/agnixh">LeetCode</a>
+        <a href="Agnish-Bangal-Resume.pdf">Resume</a>
+      </p>
+    </div>
+    <div class="way" data-weight="5.6" aria-hidden="true">
+      <svg viewBox="-120 -100 240 200">
+        <path class="ink" d="M-120-92C-88-82-48-78 4-78 54-78 86-42 86 6S50 88 2 88-84 52-84 6C-84-14-78-32-66-46"/>
+      </svg>
+    </div>
+  </div>
+</footer>
+</div>
+</body>
+</html>
