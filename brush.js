@@ -161,7 +161,8 @@
     for (const [i, el] of ways.entries()) {
       const r = el.getBoundingClientRect(), top = r.top + scrollY, cx = r.left + r.width / 2, cy = top + r.height / 2
       const art = el.querySelector('.ink'), last = points.at(-1)
-      const out = page.w + 46, fromRight = last[0] > cx
+      const range = el.classList.contains('range'), out = page.w + 46
+      const fromRight = last[0] > cx && !range                           // the mountains always climb to the right
 
       if (!art) {
         if (phone) {
@@ -205,12 +206,27 @@
         const a = fromRight ? out : -46
         hop([a, line[0][1] - 10])
         going = [flip, 0]
-      } else if (phone) hop([-46, line[0][1]]), going = [1, 0]
-      else if (last[0] < 0 || last[0] > page.w) hop([last[0], line[0][1] - 60]), going = [flip, 0.1]
-      else if (stretch) {
+      } else if (phone) {
+        // Cross above the heading if the last drawing left on the wrong side.
+        if (last[0] > cx) {
+          hop([out, card + 14])
+          going = [-1, 0.1]
+          sweep([-46, card + 36], [-1, 0.1])
+        }
+        hop([-46, line[0][1]])
+        going = [1, 0]
+      } else if (last[0] < 0 || last[0] > page.w) {
+        hop([last[0], line[0][1] - 60])
+        going = [flip, 0.1]
+      } else if (stretch) {
         // Wind down out of the last row and into the valley on the left.
-        sweep([page.w * 0.24, card - wide * 1.6], [1, 0.12])
-        sweep([page.w * 0.39, card + page.w * 0.05], [0, 1])
+        if (last[0] > page.w / 2) {
+          sweep([page.w * 0.72, card - wide * 1.9], [-1, 0.08])
+          sweep([page.w * 0.3, card + wide * 1.2], [-0.86, 0.5])
+        } else {
+          sweep([page.w * 0.24, card - wide * 1.6], [1, 0.12])
+          sweep([page.w * 0.39, card + page.w * 0.05], [0, 1])
+        }
         sweep([page.w * 0.055, top + r.height * 0.5], [0, 1])
       }
       // Curve into the drawing, unless it starts with a sharp corner: come at that straight.

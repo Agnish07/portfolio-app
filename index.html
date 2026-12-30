@@ -19,8 +19,8 @@
 <link rel="preload" href="fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css">
-<script src="brush.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="brush.js?v=2" defer></script>
 </head>
 <body>
 <div class="page" id="top">
@@ -113,6 +113,22 @@
 
     <article class="row flip">
       <div class="text">
+        <h3>A pipeline that turns calls into phone agents</h3>
+        <p>It takes transcripts of customer calls and uses a language model to pull out the business rules as structured data. From those rules it generates the configuration for an AI phone agent, and keeps every version.</p>
+        <p class="with">Built with Python, Flask, Groq, Whisper, n8n and Docker</p>
+      </div>
+      <div class="way" data-paint="#4fb57e" aria-hidden="true">
+        <svg viewBox="-120 -100 240 200">
+          <path class="green" d="M-40-6H34L60 68H-66z"/>
+          <circle class="white" cx="-10" cy="11" r="23"/>
+          <circle class="red" cx="-10" cy="11" r="10"/>
+          <path class="ink" d="M-120 26C-104 26-90 44-72 60L50 60C48 34 40 8 26-12C14-13 2-13-10-13C-24-13-33-2-33 11C-33 24-23 34-10 34C3 34 13 24 13 11C13-2 4-13-10-13C-22-13-34-13-46-12L-56-22-52-40C-30-50 10-50 32-40L36-22 70-28C74-44 70-58 58-66C20-86-40-86-78-66C-90-58-94-44-90-28L-56-22L-46-12C-60 8-68 34-72 60L44 60C50.1 60 59.2 55.1 59.2 49C59.2 42.9 58.6 38 52.5 38C46.4 38 45.8 42.9 45.8 49C45.8 55.1 54.9 60 61 60C67.1 60 76.2 55.1 76.2 49C76.2 42.9 75.6 38 69.5 38C63.4 38 62.8 42.9 62.8 49C62.8 55.1 71.9 60 78 60C84.1 60 93.2 55.1 93.2 49C93.2 42.9 92.6 38 86.5 38C80.4 38 79.8 42.9 79.8 49C79.8 55.1 88.9 60 95 60C101 60 109 60 110 66"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="text">
         <h3>Reports that build and send themselves</h3>
         <p>A daily pipeline that pulls quality data out of SAP, merges only what changed and keeps a backup of every run. A second tool checks how long supplier vehicles wait, flags the late ones and emails the team.</p>
         <p class="with">Built with Python, Selenium, SAP and Power BI at <span class="nb">Mercedes-Benz India</span></p>
@@ -126,7 +142,7 @@
       </div>
     </article>
 
-    <article class="row">
+    <article class="row flip">
       <div class="text">
         <h3>A classifier that spots bias in news</h3>
         <p>A personal project trained on AWS. It detects bias in news articles with 87% accuracy.</p>
@@ -141,7 +157,7 @@
       </div>
     </article>
 
-    <article class="row flip">
+    <article class="row">
       <div class="text">
         <h3>A shipment pipeline that answers questions</h3>
         <p>It runs every day. It scrapes tracking data from the shipping line’s website, adds container data from the port and stores both. The team then gets one combined Excel report on a schedule. I also built a chatbot on top that works much like RAG: it looks up the matching records in the history and the latest files, then answers from them.</p>

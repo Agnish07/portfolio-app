@@ -68,8 +68,13 @@ nav { display: flex; gap: clamp(14px, 2.6vw, 36px) }
 .title .text { padding-block: clamp(80px, 15vh, 150px) }
 .hint { color: var(--soft) }
 .with { color: var(--soft); font-size: 16px }
-.links { display: flex; flex-wrap: wrap; gap: 0 26px }
-.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700 }
+.links { display: flex; flex-wrap: wrap; gap: 0 36px }
+.links a { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; --dab: var(--yellow) }
+/* A dab of the brush behind the words. */
+.links a::before { content: ''; position: absolute; z-index: -1; inset: 4px -13px 3px -11px; background: var(--dab); -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat;
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='2.7' d='M7.4 2.6Q50 2.3 88.1 2.1M5.5 4.5Q50 4.5 87.7 3.9M4.3 6.4Q50 4.6 92.3 5.9M5.3 8.3Q50 8.9 91.2 7.7M4.7 10.3Q50 7.9 95.0 9.1M2.4 12.2Q50 9.9 90.4 11.2M4.0 14.1Q50 12.1 95.5 13.3M4.1 16.0Q50 15.7 93.8 15.2M5.1 17.9Q50 17.4 96.3 16.9M3.3 19.8Q50 18.2 96.1 19.3M4.0 21.7Q50 20.4 89.4 21.3M3.5 23.7Q50 23.3 92.7 22.9M4.7 25.6Q50 24.7 89.7 24.6M8.0 27.5Q50 26.3 88.0 26.9M6.0 29.4Q50 28.7 88.7 28.6'/%3E%3Cpath stroke-width='.8' d='M89.8 7L97.9 6M90.9 13L97.8 12M90.6 20L97.7 19M89.7 25L97.9 24'/%3E%3C/g%3E%3C/svg%3E") }
+.turn .links a, footer .links a { --dab: #fff; color: var(--ink) }
+.links a:hover, .turn .links a:hover, footer .links a:hover { --dab: var(--ink); color: #fff }
 
 /* Each drawing leaves room underneath for the line to sweep on to the next. */
 article .way, .kit .way, footer .way { min-height: clamp(400px, 66vh, 640px) }
@@ -147,6 +152,7 @@ footer button:hover { background: #fff; color: var(--ink) }
   .sun { left: 84%; top: 22%; width: 104px }
   .path ol { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 26px }
   .kit { padding-top: 34px }
+  .links { column-gap: 30px }
   .turn { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding-block: 0 56px }
   .under { order: -1; width: auto; height: 130px; margin: 0 calc(var(--gutter) * -1) }
   #practice { height: 100vw; max-height: 460px; align-self: stretch }
