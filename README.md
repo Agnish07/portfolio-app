@@ -22,7 +22,8 @@ Then open http://localhost:8000.
 - `brush.js` joins the name and all the drawings into one route that steers around the text, then turns that route into a ribbon of triangles. A WebGL2 shader decides where the ink pools, where the brush runs dry and which bristles carry colour.
 - The line is painted onto canvas sheets laid down the page. Only the sheets near the screen hold any pixels, which keeps scrolling smooth.
 - Without WebGL or JavaScript, the same drawings appear as plain lines. If a visitor asks for reduced motion, the line is simply there, with no animation.
-- Dark mode is the same drawing on indigo-dyed paper with white ink. It follows the visitor's device until they press the button in the header, then remembers their choice.
+- The page opens in light mode. The button in the header switches to dark and remembers the choice.
+- Dark mode is the same drawing in gold on indigo-dyed paper, the way sutras were once copied. Every hair of the gold lies at its own angle and the light moves as you scroll or move the mouse, so it glints. Suns become moons, and the page runs from midnight at the top to dawn at the foot.
 - After changing `brush.js` or `style.css`, raise the `?v=` number on their links in `index.html`, so browsers never pair a new page with an old script.
 
 ## Fonts

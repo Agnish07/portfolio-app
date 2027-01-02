@@ -31,7 +31,7 @@
   ]
   const LEFT = 0, RIGHT = 7.24, TOP = 2.12, BOTTOM = -1.1
   const DOT = [4.62, 1.46]
-  const RED = '#d3381c'
+  const RED = '#d3381c', MOON = '#f1f4ff'
 
   /* ---------- Curves ---------- */
 
@@ -261,7 +261,7 @@
     const lows = smooth(thin, slow), highs = smooth(thick, slow), drawn = smooth(fine, slow), pictured = smooth(fine.map((f, i) => (i < named ? 0 : f)), slow)
 
     // The brush keeps the colour of the last thing it crossed until it wears off.
-    const dips = [{ a: nameEnd, b: nameEnd, paint: RED }, ...drawings.map((d) => ({ a: length[d.a], b: length[d.b], paint: d.paint }))]
+    const dips = [{ a: nameEnd, b: nameEnd, paint: dark ? MOON : RED }, ...drawings.map((d) => ({ a: length[d.a], b: length[d.b], paint: d.paint }))]
     dips.forEach((d, i) => { d.next = dips[i + 1]?.a ?? end; d.color = d.paint === 'all' ? [-1, -1, -1] : d.paint ? rgb(d.paint) : null })
     let dip = -1
     const colour = (s) => {
@@ -300,34 +300,64 @@
       for (let j = 0; j <= steps; j++) {
         const angle = steps ? from + (turn * j) / steps : from + turn / 2
         const nx = -Math.sin(angle) * half, ny = Math.cos(angle) * half
-        verts.push(x - nx, y - ny, s, -1, half, dry, ...paint, x + nx, y + ny, s, 1, half, dry, ...paint)
+        const facing = Math.abs(turn) > 0.8 ? angle : from + turn / 2, way = [Math.cos(facing), Math.sin(facing)]
+        verts.push(x - nx, y - ny, s, -1, half, dry, ...paint, ...way, x + nx, y + ny, s, 1, half, dry, ...paint, ...way)
         along.push(s)
         reach.push(furthest)
       }
     }
     // On the indigo paper the ink turns white.
     const night = document.getElementById('path').getBoundingClientRect()
-    stroke = { data: new Float32Array(verts), count: along.length * 2, length: along, reach, nameEnd, end, page, night: [night.top + scrollY, night.bottom + scrollY] }
+    stroke = { data: new Float32Array(verts), count: along.length * 2, length: along, reach, nameEnd, end, page, night: [night.top + scrollY, night.bottom + scrollY], dust: dark ? sprinkle(points, length, page) : new Float32Array() }
 
     const dot = document.getElementById('dot'), [dx, dy] = place(DOT)
     dot.style.cssText = `left:${dx}px;top:${dy}px;width:${unit * 0.42}px;height:${unit * 0.42}px`
   }
 
+  // After dark the brush sheds gold dust as it goes, and there are a few stars, which fade
+  // towards dawn at the foot of the page. None of it may fall on the words or the drawings.
+  function sprinkle(points, length, page) {
+    const out = []
+    const busy = [...document.querySelectorAll('header a, header button, .text > *, .path h2, .path li > *, .turn-text > *, .about > *, .way svg [class]:not(.ink, .ridge), .sun')].map((el) => {
+      const r = el.getBoundingClientRect()
+      return [r.left - 10, r.top + scrollY - 8, r.right + 10, r.bottom + scrollY + 8]
+    })
+    const hills = document.querySelector('.range').getBoundingClientRect(), sky = hills.top + scrollY + hills.height * 0.3
+    let seed = 7
+    const any = () => (seed = (seed * 16807) % 2147483647) / 2147483647   // the same dust every time
+    const bell = () => any() + any() + any() - 1.5
+    const drop = (x, y, size, at, shine) => {
+      if (x < 2 || x > page.w - 2 || busy.some((r) => x > r[0] && x < r[2] && y > r[1] && y < r[3])) return
+      out.push(x, y, size, at, any() * 6.283, shine)
+    }
+    const spread = page.w <= 760 ? 45 : 110
+    for (let i = 4; i < points.length - 4; i += 2) {
+      const [x, y] = points[i], way = toward(points[i - 3], points[i + 3]), off = bell() * spread
+      drop(x - way[1] * off + bell() * 20, y + way[0] * off + bell() * 20, any() < 0.05 ? 3 + any() * 4 : 0.8 + any() * any() * 2.4, length[i], 0.35 + any() * 0.5)
+    }
+    for (let i = (page.w * page.h) / 13000; i > 0; i--) {
+      const x = any() * page.w, y = any() * page.h
+      if (any() > (1 - y / page.h) * 4 || (y > sky && y < sky + hills.height)) continue
+      drop(x, y, 0.7 + any() * any() * 1.6, -1e4, 0.2 + any() * 0.5)
+    }
+    return new Float32Array(out)
+  }
+
   /* ---------- Ink ---------- */
 
-  const FLOATS = 10
+  const FLOATS = 12
   const VERTEX = `#version 300 es
-  in vec2 at; in vec4 ink; in vec4 paint; uniform vec2 size; uniform float top;
-  out float s; out float t; out float half_; out float dry; out float y; out vec4 pot;
+  in vec2 at; in vec4 ink; in vec4 paint; in vec2 way; uniform vec2 size; uniform float top;
+  out float s; out float t; out float half_; out float dry; out float y; out vec4 pot; out vec2 dir;
   void main() {
-    s = ink.x; t = ink.y; half_ = ink.z; dry = ink.w; y = at.y; pot = paint;
+    s = ink.x; t = ink.y; half_ = ink.z; dry = ink.w; y = at.y; pot = paint; dir = way;
     vec2 p = vec2(at.x, at.y - top) / size * 2. - 1.;
     gl_Position = vec4(p.x, -p.y, 0., 1.);
   }`
   const FRAGMENT = `#version 300 es
   precision highp float;
-  in float s; in float t; in float half_; in float dry; in float y; in vec4 pot;
-  uniform float head; uniform float fine; uniform vec2 night; out vec4 color;
+  in float s; in float t; in float half_; in float dry; in float y; in vec4 pot; in vec2 dir;
+  uniform float head; uniform float fine; uniform vec2 night; uniform float gilt; uniform vec2 lamp; out vec4 color;
   const vec3 POTS[6] = vec3[6](vec3(.827,.22,.11), vec3(1.,.95,.86), vec3(.31,.71,.494), vec3(.153,.573,.765), vec3(.56,.5,.753), vec3(.933,.56,.66));
   float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float noise(vec2 p) {
@@ -354,44 +384,94 @@
     // Colour sits in some of the hairs, not in the ink as a whole.
     float grain = noise(vec2(across * .33 + 11., s * .0021 + 4.)) * .65 + noise(vec2(across * fine + 2., s * .005)) * .35;
     vec3 pigment = pot.r < 0. ? POTS[int(hash(vec2(floor(across * .3) + 50., 9.)) * 5.99)] : pot.rgb;
+    // After dark the ink is gold. Every hair of it lies at its own angle, so each catches the light at its own moment.
+    float lie = noise(vec2(across * fine * 1.3 + 21., s * .007)) * .6 + noise(vec2(across * .22 + 5., s * .004)) * .4 - .5;
+    float off = dot(dir / max(length(dir), .01), lamp) + lie * 1.7;
+    float sheen = exp(-off * off * 4.5);
+    if (gilt > .5) {
+      float leaf = smoothstep(.1, .8, streak * .55 + pool * .25 + sheen * .5);
+      body = mix(vec3(.56, .36, .13), vec3(.93, .72, .34), leaf);
+      body = mix(body, vec3(1., .95, .78), smoothstep(.3, 1., sheen) * .92);
+      pigment *= .82 + .5 * sheen;
+    }
     vec3 ink = mix(body, pigment, smoothstep(grain - .07, grain + .07, pot.a) * step(.001, pot.a));
     float a = wet * edge * min(1., tip * .8) * min(1., start * .8);
     color = vec4(ink * a, a);
+  }`
+  // Gold dust: specks, and now and then a square of leaf. Each has its own facet, and glints as the light goes by.
+  const DUST_VERTEX = `#version 300 es
+  in vec4 at; in vec2 facet; uniform vec2 size; uniform float top; uniform float scale; uniform float head; uniform float angle;
+  out float glint; out float shown; out float turn; out float big;
+  void main() {
+    vec2 p = vec2(at.x, at.y - top) / size * 2. - 1.;
+    gl_Position = vec4(p.x, -p.y, 0., 1.);
+    gl_PointSize = at.z * scale * 1.5;
+    big = at.z; turn = facet.x; shown = facet.y * smoothstep(0., 120., head - at.w);
+    glint = pow(max(0., cos(facet.x * 3. + angle * 2.5)), 5.);
+  }`
+  const DUST_FRAGMENT = `#version 300 es
+  precision highp float;
+  in float glint; in float shown; in float turn; in float big; out vec4 color;
+  void main() {
+    vec2 p = gl_PointCoord * 2. - 1.;
+    p = vec2(p.x * cos(turn) - p.y * sin(turn), p.x * sin(turn) + p.y * cos(turn));
+    float far = big > 2.9 ? max(abs(p.x), abs(p.y)) * 1.5 : length(p);
+    float a = (1. - smoothstep(.72, 1., far)) * min(1., shown + glint * .7 * step(.01, shown));
+    color = vec4(mix(vec3(.87, .67, .33), vec3(1., .96, .82), glint) * a, a);
   }`
 
   function createInk() {
     const canvas = document.createElement('canvas')
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true })
     if (!gl) return null
-    const program = gl.createProgram()
-    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
-      const shader = gl.createShader(type)
-      gl.shaderSource(shader, source)
-      gl.compileShader(shader)
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(shader))
-      gl.attachShader(program, shader)
+    // A shader program, the numbers it reads for each point, and a way to set its dials.
+    function tool(vertex, fragment, floats, slots) {
+      const program = gl.createProgram()
+      for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+        const shader = gl.createShader(type)
+        gl.shaderSource(shader, source)
+        gl.compileShader(shader)
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(shader))
+        gl.attachShader(program, shader)
+      }
+      gl.linkProgram(program)
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(program)); return null }
+      const points = gl.createVertexArray(), buffer = gl.createBuffer(), dials = {}
+      gl.bindVertexArray(points)
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+      for (const [name, size, offset] of slots) {
+        const slot = gl.getAttribLocation(program, name)
+        gl.enableVertexAttribArray(slot)
+        gl.vertexAttribPointer(slot, size, gl.FLOAT, false, floats * 4, offset * 4)
+      }
+      return {
+        load(data) { gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW) },
+        draw(shape, count, values) {
+          gl.useProgram(program)
+          gl.bindVertexArray(points)
+          for (const [name, value] of Object.entries(values)) {
+            const dial = (dials[name] ??= gl.getUniformLocation(program, name))
+            if (Array.isArray(value)) gl.uniform2f(dial, ...value)
+            else gl.uniform1f(dial, value)
+          }
+          gl.drawArrays(shape, 0, count)
+        },
+      }
     }
-    gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(program)); return null }
-    gl.useProgram(program)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-    for (const [name, size, offset] of [['at', 2, 0], ['ink', 4, 2], ['paint', 4, 6]]) {
-      const slot = gl.getAttribLocation(program, name)
-      gl.enableVertexAttribArray(slot)
-      gl.vertexAttribPointer(slot, size, gl.FLOAT, false, FLOATS * 4, offset * 4)
-    }
+    const line = tool(VERTEX, FRAGMENT, FLOATS, [['at', 2, 0], ['ink', 4, 2], ['paint', 4, 6], ['way', 2, 10]])
+    const dust = tool(DUST_VERTEX, DUST_FRAGMENT, 6, [['at', 4, 0], ['facet', 2, 4]])
+    if (!line || !dust) return null
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    const [size, top, headAt, fine, night] = ['size', 'top', 'head', 'fine', 'night'].map((n) => gl.getUniformLocation(program, n))
     return {
-      load() { gl.bufferData(gl.ARRAY_BUFFER, stroke.data, gl.STATIC_DRAW) },
-      paint(view, y, w, h, scale) {
+      load() { line.load(stroke.data); dust.load(stroke.dust) },
+      paint(view, y, w, h, scale, light) {
         const W = Math.round(w * scale), H = Math.round(h * scale)
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
         gl.viewport(0, 0, W, H)
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
-        gl.uniform2f(size, w, h); gl.uniform1f(top, y); gl.uniform1f(headAt, head); gl.uniform1f(fine, 0.58 * scale)
-        gl.uniform2f(night, ...(dark ? [-1e6, 1e6] : stroke.night))      // after dark, all the paper is indigo
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, stroke.count)
+        const sheet = { size: [w, h], top: y, head }
+        if (dark) dust.draw(gl.POINTS, stroke.dust.length / 6, { ...sheet, scale, angle: light })
+        line.draw(gl.TRIANGLE_STRIP, stroke.count, { ...sheet, fine: 0.58 * scale, night: stroke.night, gilt: +dark, lamp: [Math.cos(light), Math.sin(light)] })
         const ctx = view.getContext('2d')
         if (view.width !== W || view.height !== H) { view.width = W; view.height = H } else ctx.clearRect(0, 0, W, H)
         ctx.drawImage(canvas, 0, 0)
@@ -407,7 +487,7 @@
   const ink = createInk()
   if (!ink) root.classList.add('flat')
   else {
-    let sheets = []
+    let sheets = [], lean = 0
     const scale = Math.min(devicePixelRatio || 1, innerWidth > 1100 ? 1.75 : 2)
 
     function layout() {
@@ -426,14 +506,16 @@
     }
 
     function paint() {
-      const from = scrollY - TALL, to = scrollY + innerHeight + TALL
+      // Gold catches the light differently as it moves past, so what is on screen is painted again.
+      const light = calm ? 2 : 2 + scrollY * 0.0022 + lean + Math.min(1, head / stroke.nameEnd)
       for (const sheet of sheets) {
-        const near = sheet.y + sheet.h > from && sheet.y < to
-        if (!near) {
+        const above = scrollY - sheet.y - sheet.h, below = sheet.y - scrollY - innerHeight
+        if (above >= TALL || below >= TALL) {
           if (sheet.drawn >= 0) { sheet.view.width = sheet.view.height = 0; sheet.drawn = -1 }
-        } else if (sheet.drawn < head && (sheet.drawn < 0 || touched(sheet))) {
-          ink.paint(sheet.view, sheet.y, stroke.page.w, sheet.h, scale)
+        } else if (sheet.drawn < 0 || (dark && above < 0 && below < 0 && sheet.light !== light) || (sheet.drawn < head && touched(sheet))) {
+          ink.paint(sheet.view, sheet.y, stroke.page.w, sheet.h, scale, light)
           sheet.drawn = head
+          sheet.light = light
         }
       }
     }
@@ -487,8 +569,9 @@
 
     layout()
     wake()
-    repaint.push(() => { for (const sheet of sheets) sheet.drawn = -1; paint() })
+    repaint.push(() => { layout(); paint() })
     addEventListener('scroll', wake, { passive: true })
+    addEventListener('pointermove', (e) => { if (dark && e.pointerType === 'mouse') { lean = e.clientX / innerWidth; wake() } }, { passive: true })
 
     // Text settling, fonts arriving or the window changing all move the route.
     // The page can keep its height while the gaps inside it shift, so compare those.
@@ -519,12 +602,13 @@
   const sheet = document.getElementById('practice')
   if (sheet) {
     const ctx = sheet.getContext('2d')
-    // The first pot is ink: black on white paper, white on indigo.
+    // The first pot is ink: black on white paper, gold on indigo.
     const first = document.querySelector('.pots input'), label = first.nextElementSibling
     const pot = () => { const picked = document.querySelector('.pots :checked'); return picked === first ? 'ink' : picked.value }
-    const tone = (color) => (color !== 'ink' ? color : dark ? '#eef1f6' : first.value)
-    const mark = ([color, width, ax, ay, bx, by]) => {
-      ctx.strokeStyle = tone(color)
+    const GOLD = ['#8f5f25', '#b98641', '#dfb05a', '#f4d48b', '#fff4d0']
+    const gold = (lie, x, y) => { const off = (y * 0.9 - x * 0.4) / (Math.hypot(x, y) || 1) + (lie - 0.5) * 1.7; return GOLD[Math.round(4 * Math.exp(-off * off * 2.4))] }
+    const mark = ([color, width, ax, ay, bx, by, lie]) => {
+      ctx.strokeStyle = color !== 'ink' ? color : dark ? gold(lie, bx - ax, by - ay) : first.value
       ctx.lineWidth = width
       ctx.beginPath()
       ctx.moveTo(ax, ay)
@@ -534,7 +618,7 @@
     let marks = []        // kept, so a drawing survives the paper changing colour
     const hairs = Array.from({ length: 110 }, () => {
       const r = Math.sqrt(Math.random()), a = Math.random() * 6.283
-      return { x: r * Math.cos(a), y: r * Math.sin(a), thirst: Math.random(), size: 0.6 + Math.random() * 1.5, color: pot() }
+      return { x: r * Math.cos(a), y: r * Math.sin(a), thirst: Math.random(), size: 0.6 + Math.random() * 1.5, lie: Math.random(), color: pot() }
     })
     let last = null
     const fit = () => {
@@ -556,7 +640,7 @@
       hairs.sort((a, b) => lead(b) - lead(a))
       for (const hair of hairs) {
         if (hair.thirst < dry) continue
-        marks.push([hair.color, hair.size * (size / 9), last.x + hair.x * last.size, last.y + hair.y * last.size, to.x + hair.x * size, to.y + hair.y * size])
+        marks.push([hair.color, hair.size * (size / 9), last.x + hair.x * last.size, last.y + hair.y * last.size, to.x + hair.x * size, to.y + hair.y * size, hair.lie])
         mark(marks.at(-1))
       }
       last = { ...to, size, speed, gone: last.gone }
@@ -571,7 +655,7 @@
     sheet.addEventListener('pointermove', (e) => { if (last && sheet.hasPointerCapture(e.pointerId)) for (const p of e.getCoalescedEvents?.() ?? [e]) press(spot(p)) })
     for (const type of ['pointerup', 'pointercancel']) sheet.addEventListener(type, () => { last = null })
     document.getElementById('fresh').addEventListener('click', fit)
-    const relabel = () => { label.textContent = dark ? 'White' : 'Black' }
+    const relabel = () => { label.textContent = dark ? 'Gold' : 'Black' }
     relabel()
     repaint.push(() => { relabel(); ctx.clearRect(0, 0, sheet.width, sheet.height); marks.forEach(mark) })
     let across = 0
@@ -580,28 +664,20 @@
 
   /* ---------- Day and night ---------- */
 
-  const button = document.getElementById('theme'), system = matchMedia('(prefers-color-scheme: dark)')
+  // Light, unless the visitor has pressed the button. Their choice is remembered.
+  const button = document.getElementById('theme')
   button.setAttribute('aria-pressed', dark)
-  function light(on) {
+  button.addEventListener('click', () => {
     const change = () => {
-      dark = !on
+      dark = !dark
       root.classList.toggle('dark', dark)
-      root.classList.toggle('light', on)
       button.setAttribute('aria-pressed', dark)
+      document.querySelector('[name=theme-color]').content = dark ? '#060a1c' : '#ffffff'
       for (const again of repaint) again()
     }
-    if (calm || !document.startViewTransition) change()
-    else document.startViewTransition(change)                            // a short cross-fade
-  }
-  button.addEventListener('click', () => {
     try { localStorage.setItem('theme', dark ? 'light' : 'dark') } catch {}
-    light(dark)
-  })
-  // Follow the device until the visitor picks one.
-  system.addEventListener('change', () => {
-    let chosen
-    try { chosen = localStorage.getItem('theme') } catch {}
-    if (!chosen) light(!system.matches)
+    if (calm || !document.startViewTransition) change()
+    else document.startViewTransition(change)                            // the new page is brushed over the old one
   })
 
   /* ---------- Contact ---------- */

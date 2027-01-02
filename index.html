@@ -14,21 +14,22 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name agnish in one brushstroke that loops round and paints a blossom in six colours.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://agnish-bangal.vercel.app/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 {
-  // Chosen before the first paint, so a dark page never flashes white.
-  let theme
-  try { theme = localStorage.getItem('theme') } catch {}
-  theme ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  document.documentElement.classList.add('js', theme)
+  // Light, unless the visitor chose dark. Set before the first paint, so a dark page never flashes white.
+  let dark = false
+  try { dark = localStorage.getItem('theme') === 'dark' } catch {}
+  document.documentElement.classList.add('js', ...(dark ? ['dark'] : []))
+  if (dark) document.querySelector('[name=theme-color]').content = '#060a1c'
 }
 </script>
-<link rel="stylesheet" href="style.css?v=5">
-<script src="brush.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="brush.js?v=4" defer></script>
 <!-- Vercel Web Analytics: visitor counts, no cookies -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -36,6 +37,15 @@
 <body>
 <div class="page" id="top">
 <div id="paper" aria-hidden="true"></div>
+<svg class="inks" width="0" height="0" aria-hidden="true">
+  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#35a982"/><stop offset="1" stop-color="#0f5a4b"/></linearGradient>
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4590e6"/><stop offset="1" stop-color="#183f92"/></linearGradient>
+  <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#8f7ae0"/><stop offset="1" stop-color="#40307e"/></linearGradient>
+  <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#e683a6"/><stop offset="1" stop-color="#8c3462"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#f26a43"/><stop offset="1" stop-color="#b32b1d"/></linearGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#0a1436"/><stop offset=".32" stop-color="#0c1a45"/><stop offset=".55" stop-color="#102154" stop-opacity=".8"/><stop offset="1" stop-color="#122356" stop-opacity="0"/></linearGradient>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#1a3c8c"/><stop offset=".4" stop-color="#1f4698" stop-opacity="0"/></linearGradient>
+</svg>
 <a class="skip" href="#work">Skip to work</a>
 
 <header>
@@ -122,7 +132,7 @@
       </div>
       <div class="way" data-paint="#f8b500" data-sharp data-loop aria-hidden="true">
         <svg viewBox="-120 -100 240 200">
-          <circle class="yellow" cx="46" cy="-38" r="62"/>
+          <circle class="yellow moon" cx="46" cy="-38" r="62"/>
           <path class="ink" d="M-112.3 -16.7C-99.4 -35.3 -80 -47.1 -59 -45.9C-43.6 -44 -32.2 -28.4 -22.7 -20.1L-27.3 -49.8L-12.9 -32.7L0.2 -34.3L10 -54.4L12.7 -24.4C20 -34.8 27.3 -52.7 41.7 -58.3C61.8 -64.6 83.5 -57.7 100.5 -42.8C85.5 -40.9 74.3 -24.4 78 5.4C64.5 -11.8 49.8 -8.1 45.1 15.2C33.9 1.4 21.3 6.7 16.4 28.2L3.5 46.8L-13.5 31.8C-23.5 12.2 -37 10.1 -44.5 26.2C-54.7 4.7 -69.9 4.7 -78.8 24.7C-82.4 -5.2 -97.3 -18.5 -112.3 -16.7C-134-4-108 82-30 90S84 92 120 76"/>
         </svg>
       </div>
@@ -184,7 +194,7 @@
       <div class="way" data-paint="#2792c3" aria-hidden="true">
         <svg viewBox="-120 -100 240 200">
           <path class="blue" d="M-80 18H88A84 84 0 0 1-80 18z"/>
-          <circle class="red" cx="76" cy="-70" r="15"/>
+          <circle class="red moon" cx="76" cy="-70" r="15"/>
           <path class="ink" d="M-120 22C-110 36-98 42-86 38S-62 26-50 0C-40-36-24-72-4-100 30-78 54-38 56-2 18 6-34 6-78 0-66 42-36 50 4 50 44 50 72 38 88-6 90 22 100 40 120 46"/>
         </svg>
       </div>
@@ -196,6 +206,8 @@
     <div class="way range" data-paint="#d3381c" aria-hidden="true">
       <i class="sun"></i>
       <svg viewBox="0 0 1200 320" preserveAspectRatio="none">
+        <path class="ridge far" d="M0 196C60 184 104 168 160 182S300 254 400 232 590 158 690 186 850 262 950 234 1110 150 1200 176V520H0z"/>
+        <path class="ridge" d="M0 300C60 296 120 290 168 286 196 284 214 246 246 216 276 226 292 262 338 270 400 272 456 182 540 116 554 106 570 108 584 118 640 178 676 246 746 264 830 256 890 152 938 36 954 25 978 27 994 38 1036 142 1092 232 1200 262V520H0z"/>
         <path class="ink" d="M168 286C196 284 214 246 246 216 276 226 292 262 338 270 400 272 456 182 540 116 554 106 570 108 584 118 640 178 676 246 746 264 830 256 890 152 938 36 954 25 978 27 994 38 1036 142 1092 232 1200 262"/>
       </svg>
     </div>
