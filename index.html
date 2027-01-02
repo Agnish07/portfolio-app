@@ -18,9 +18,17 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/zen-antique.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/zen-kaku-gothic-new-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="brush.js?v=2" defer></script>
+<script>
+{
+  // Chosen before the first paint, so a dark page never flashes white.
+  let theme
+  try { theme = localStorage.getItem('theme') } catch {}
+  theme ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  document.documentElement.classList.add('js', theme)
+}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="brush.js?v=3" defer></script>
 <!-- Vercel Web Analytics: visitor counts, no cookies -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -37,6 +45,12 @@
     <a href="#path">Path</a>
     <a href="#contact">Contact</a>
     <a class="dab" href="Agnish-Bangal-Resume.pdf">Resume</a>
+    <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        <path class="moon-up" d="M12-45C-16-46-42-26-44 3-46 30-22 49 5 46 24 44 39 32 45 14 30 24 11 23-2 11-18-4-13-31 12-45z"/>
+        <path class="sun-up" d="M-3-24C10-27 22-17 24-4 26 9 17 21 5 24-9 27-22 17-24 4-26-9-16-22-3-24zM-4-49 4-48 3-35-3-35zM32-38 38-32 28-23 23-28zM49-4 48 4 35 3 35-3zM38 32 32 38 23 28 28 23zM4 49-4 48-3 35 3 35zM-32 38-38 32-28 23-23 28zM-49 4-48-4-35-3-35 3zM-38-32-32-38-23-28-28-23z"/>
+      </svg>
+    </button>
   </nav>
 </header>
 
@@ -119,7 +133,7 @@
         <h3>A pipeline that turns calls into phone agents</h3>
         <p>It takes transcripts of customer calls and uses a language model to pull out the business rules as structured data. From those rules it generates the configuration for an AI phone agent, and keeps every version.</p>
         <p class="with">Built with Python, Flask, Groq, Whisper, n8n and Docker</p>
-        <p class="links"><a class="dab" href="https://github.com/Agnish07/clara-automation">Read the code</a></p>
+        <p class="links"><a class="dab" href="https://clara-automation.vercel.app/">Open Clara</a> <a class="dab" href="https://github.com/Agnish07/clara-automation">Read the code</a></p>
       </div>
       <div class="way" data-paint="#4fb57e" aria-hidden="true">
         <svg viewBox="-120 -100 240 200">

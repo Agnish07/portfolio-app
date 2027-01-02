@@ -7,6 +7,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const hero = document.getElementById('name')
   const paper = document.getElementById('paper')
+  let dark = root.classList.contains('dark')
+  const repaint = []      // whatever has to be drawn again when the paper changes colour
 
   /* ---------- The name, as one line ---------- */
 
@@ -381,13 +383,14 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     const [size, top, headAt, fine, night] = ['size', 'top', 'head', 'fine', 'night'].map((n) => gl.getUniformLocation(program, n))
     return {
-      load() { gl.bufferData(gl.ARRAY_BUFFER, stroke.data, gl.STATIC_DRAW); gl.uniform2f(night, ...stroke.night) },
+      load() { gl.bufferData(gl.ARRAY_BUFFER, stroke.data, gl.STATIC_DRAW) },
       paint(view, y, w, h, scale) {
         const W = Math.round(w * scale), H = Math.round(h * scale)
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
         gl.viewport(0, 0, W, H)
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
         gl.uniform2f(size, w, h); gl.uniform1f(top, y); gl.uniform1f(headAt, head); gl.uniform1f(fine, 0.58 * scale)
+        gl.uniform2f(night, ...(dark ? [-1e6, 1e6] : stroke.night))      // after dark, all the paper is indigo
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, stroke.count)
         const ctx = view.getContext('2d')
         if (view.width !== W || view.height !== H) { view.width = W; view.height = H } else ctx.clearRect(0, 0, W, H)
@@ -484,6 +487,7 @@
 
     layout()
     wake()
+    repaint.push(() => { for (const sheet of sheets) sheet.drawn = -1; paint() })
     addEventListener('scroll', wake, { passive: true })
 
     // Text settling, fonts arriving or the window changing all move the route.
@@ -515,7 +519,19 @@
   const sheet = document.getElementById('practice')
   if (sheet) {
     const ctx = sheet.getContext('2d')
-    const pot = () => document.querySelector('.pots :checked').value
+    // The first pot is ink: black on white paper, white on indigo.
+    const first = document.querySelector('.pots input'), label = first.nextElementSibling
+    const pot = () => { const picked = document.querySelector('.pots :checked'); return picked === first ? 'ink' : picked.value }
+    const tone = (color) => (color !== 'ink' ? color : dark ? '#eef1f6' : first.value)
+    const mark = ([color, width, ax, ay, bx, by]) => {
+      ctx.strokeStyle = tone(color)
+      ctx.lineWidth = width
+      ctx.beginPath()
+      ctx.moveTo(ax, ay)
+      ctx.lineTo(bx, by)
+      ctx.stroke()
+    }
+    let marks = []        // kept, so a drawing survives the paper changing colour
     const hairs = Array.from({ length: 110 }, () => {
       const r = Math.sqrt(Math.random()), a = Math.random() * 6.283
       return { x: r * Math.cos(a), y: r * Math.sin(a), thirst: Math.random(), size: 0.6 + Math.random() * 1.5, color: pot() }
@@ -525,6 +541,7 @@
       const scale = Math.min(devicePixelRatio || 1, 2)
       sheet.width = sheet.clientWidth * scale; sheet.height = sheet.clientHeight * scale
       ctx.scale(scale, scale); ctx.lineCap = 'round'
+      marks = []
       for (const hair of hairs) hair.color = pot()
     }
     const spot = (e) => { const r = sheet.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, time: e.timeStamp } }
@@ -539,12 +556,8 @@
       hairs.sort((a, b) => lead(b) - lead(a))
       for (const hair of hairs) {
         if (hair.thirst < dry) continue
-        ctx.strokeStyle = hair.color
-        ctx.lineWidth = hair.size * (size / 9)
-        ctx.beginPath()
-        ctx.moveTo(last.x + hair.x * last.size, last.y + hair.y * last.size)
-        ctx.lineTo(to.x + hair.x * size, to.y + hair.y * size)
-        ctx.stroke()
+        marks.push([hair.color, hair.size * (size / 9), last.x + hair.x * last.size, last.y + hair.y * last.size, to.x + hair.x * size, to.y + hair.y * size])
+        mark(marks.at(-1))
       }
       last = { ...to, size, speed, gone: last.gone }
     }
@@ -558,9 +571,38 @@
     sheet.addEventListener('pointermove', (e) => { if (last && sheet.hasPointerCapture(e.pointerId)) for (const p of e.getCoalescedEvents?.() ?? [e]) press(spot(p)) })
     for (const type of ['pointerup', 'pointercancel']) sheet.addEventListener(type, () => { last = null })
     document.getElementById('fresh').addEventListener('click', fit)
+    const relabel = () => { label.textContent = dark ? 'White' : 'Black' }
+    relabel()
+    repaint.push(() => { relabel(); ctx.clearRect(0, 0, sheet.width, sheet.height); marks.forEach(mark) })
     let across = 0
     new ResizeObserver(() => { if (sheet.clientWidth !== across) { across = sheet.clientWidth; fit() } }).observe(sheet)
   }
+
+  /* ---------- Day and night ---------- */
+
+  const button = document.getElementById('theme'), system = matchMedia('(prefers-color-scheme: dark)')
+  button.setAttribute('aria-pressed', dark)
+  function light(on) {
+    const change = () => {
+      dark = !on
+      root.classList.toggle('dark', dark)
+      root.classList.toggle('light', on)
+      button.setAttribute('aria-pressed', dark)
+      for (const again of repaint) again()
+    }
+    if (calm || !document.startViewTransition) change()
+    else document.startViewTransition(change)                            // a short cross-fade
+  }
+  button.addEventListener('click', () => {
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark') } catch {}
+    light(dark)
+  })
+  // Follow the device until the visitor picks one.
+  system.addEventListener('change', () => {
+    let chosen
+    try { chosen = localStorage.getItem('theme') } catch {}
+    if (!chosen) light(!system.matches)
+  })
 
   /* ---------- Contact ---------- */
 

@@ -17,7 +17,21 @@
   --violet: #a08fd0;  /* fuji, wisteria */
   --pink: #f29fb3;    /* toki, crested ibis */
   --night: #1f3468;   /* kon, deep indigo */
+  --sumi: #1a1f24;    /* ink that stays black, day or night */
+  --hot: var(--red);  /* hover and focus */
+  --turn: var(--yellow);
+  --foot: var(--red);
   --gutter: clamp(18px, 5vw, 88px);
+}
+/* After dark: konshi, the indigo-dyed paper that sutras were copied onto in silver and gold. */
+.dark {
+  color-scheme: dark;
+  --paper: #101a33;
+  --ink: #eef1f6;
+  --soft: #a9b4c9;
+  --hot: #ff8266;
+  --turn: #5e420b;    /* kerria rose by lamplight */
+  --foot: #8c2411;    /* bengara, iron red */
 }
 .red { --c: var(--red) } .yellow { --c: var(--yellow) } .green { --c: var(--green) } .blue { --c: var(--blue) }
 .violet { --c: var(--violet) } .pink { --c: var(--pink) } .sumi { --c: var(--ink) } .white { --c: #fff }
@@ -32,8 +46,8 @@ h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: 1.05 }
 h3 { font-size: clamp(27px, 2.9vw, 42px) }
 p + p, h1 + p, h2 + p, h3 + p { margin-top: 14px }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 5px }
-a:hover { color: var(--red) }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 4px }
+a:hover { color: var(--hot) }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 4px }
 .nb { white-space: nowrap }
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--paper); padding: 10px 14px }
 .skip:focus { left: 16px; top: 12px }
@@ -49,7 +63,14 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500 }
 header .me { font-weight: 700; white-space: nowrap }
 nav .dab { --dab: var(--red); margin: 0 6px 0 10px; color: #fff }
-nav { display: flex; gap: clamp(14px, 2.6vw, 36px) }
+nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 36px) }
+#theme { width: 44px; min-height: 44px; margin-right: -11px; padding: 11px }
+#theme svg { display: block; width: 22px; height: 22px; fill: var(--ink) }
+.dark #theme svg { fill: var(--yellow) }
+#theme:hover svg, .dark #theme:hover svg { fill: var(--hot) }
+#theme .sun-up, .dark #theme .moon-up { display: none }
+.dark #theme .sun-up { display: block }
+html:not(.js) #theme { display: none }
 
 .name { height: clamp(250px, min(54vh, 42vw), 680px); display: grid; place-items: center }
 .still { font: 400 min(26vw, 40vh)/1 'Zen Antique', Georgia, serif }
@@ -72,15 +93,16 @@ nav { display: flex; gap: clamp(14px, 2.6vw, 36px) }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700 }
 
 /* A dab of the brush behind the words. Every other one is turned round, so no two neighbours match. */
-.dab { --dab: var(--yellow); position: relative; isolation: isolate; color: var(--ink); text-decoration: none }
+.dab { --dab: var(--yellow); position: relative; isolation: isolate; color: var(--sumi); text-decoration: none }
 .dab::before { content: ''; position: absolute; z-index: -1; inset: 4px -13px 3px -11px; background: var(--dab); -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat;
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 32' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='2.7' d='M7.4 2.6Q50 2.3 88.1 2.1M5.5 4.5Q50 4.5 87.7 3.9M4.3 6.4Q50 4.6 92.3 5.9M5.3 8.3Q50 8.9 91.2 7.7M4.7 10.3Q50 7.9 95.0 9.1M2.4 12.2Q50 9.9 90.4 11.2M4.0 14.1Q50 12.1 95.5 13.3M4.1 16.0Q50 15.7 93.8 15.2M5.1 17.9Q50 17.4 96.3 16.9M3.3 19.8Q50 18.2 96.1 19.3M4.0 21.7Q50 20.4 89.4 21.3M3.5 23.7Q50 23.3 92.7 22.9M4.7 25.6Q50 24.7 89.7 24.6M8.0 27.5Q50 26.3 88.0 26.9M6.0 29.4Q50 28.7 88.7 28.6'/%3E%3Cpath stroke-width='.8' d='M89.8 7L97.9 6M90.9 13L97.8 12M90.6 20L97.7 19M89.7 25L97.9 24'/%3E%3C/g%3E%3C/svg%3E") }
 .links a:nth-child(even)::before { transform: scaleY(-1) }
-.turn button.dab, footer button.dab { --dab: var(--ink); color: #fff }
+.turn button.dab, footer button.dab { --dab: var(--ink); color: var(--paper) }
 button.dab::before { inset: 2px -4px }
-.turn a.dab, footer a.dab { --dab: #fff; color: var(--ink) }
-a.dab:hover, .turn a.dab:hover, footer a.dab:hover { --dab: var(--ink); color: #fff }
-.turn button.dab:hover, footer button.dab:hover { --dab: #fff; color: var(--ink) }
+.turn a.dab, footer a.dab { --dab: #fff; color: var(--sumi) }
+a.dab:hover, .turn a.dab:hover, footer a.dab:hover { --dab: var(--ink); color: var(--paper) }
+.turn button.dab:hover, footer button.dab:hover { --dab: #fff; color: var(--sumi) }
+.dark .turn .dab:hover, .dark footer .dab:hover { --dab: var(--yellow); color: var(--sumi) }
 
 /* Each drawing leaves room underneath for the line to sweep on to the next. */
 article .way, .kit .way, footer .way { min-height: clamp(400px, 66vh, 640px) }
@@ -88,6 +110,7 @@ article .way, .kit .way, footer .way { min-height: clamp(400px, 66vh, 640px) }
 footer .way svg { height: 100% }
 .way.mirror svg { transform: scaleX(-1) }
 .mirror .map { transform: scaleX(-1) rotate(14deg) }  /* the world must never be back to front */
+.way .sumi { --c: var(--sumi) }
 .way svg [class] { fill: var(--c) }
 .way svg .ink { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round }
 .js:not(.flat) .ink { visibility: hidden }
@@ -107,12 +130,14 @@ dl div { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 0 16px
 dt { position: relative; padding-left: 26px; font-weight: 700 }
 dt::before { content: ''; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--c) }
 
-.turn { display: grid; grid-template: 'words sheet' auto 'about sheet' 1fr / minmax(300px, 1fr) minmax(0, 1.7fr); gap: 26px clamp(28px, 5vw, 88px); padding: clamp(110px, 19vh, 190px) var(--gutter); background: var(--yellow) }
+.turn { display: grid; grid-template: 'words sheet' auto 'about sheet' 1fr / minmax(300px, 1fr) minmax(0, 1.7fr); gap: 26px clamp(28px, 5vw, 88px); padding: clamp(110px, 19vh, 190px) var(--gutter); background: var(--turn) }
 .turn-text { grid-area: words }
+.dark .turn h2 { color: var(--yellow) }
 .about { grid-area: about; font-size: 16px }
 .about p + p { margin-top: 4px }
 #practice { grid-area: sheet; width: 100%; height: clamp(320px, 64vh, 620px); align-self: center; cursor: crosshair; touch-action: none; box-shadow: 0 0 0 2px var(--ink);
   background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 22A36 36 0 1 1 17 36' fill='none' stroke='%23e9ecef' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center / auto 78% no-repeat }
+.dark #practice { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 22A36 36 0 1 1 17 36' fill='none' stroke='%231d2947' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") }
 .under { grid-area: sheet; place-self: center start; width: 1px; height: 1px; margin-left: 20% }
 .turn a { text-decoration-color: var(--ink) }
 .turn :focus-visible { outline-color: var(--ink) }
@@ -121,13 +146,13 @@ dt::before { content: ''; position: absolute; left: 0; top: 5px; width: 14px; he
 .pots label { position: relative; aspect-ratio: 1; cursor: pointer }
 .pots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
 .pots span { display: block; height: 100%; overflow: hidden; border: 2px solid var(--ink); border-radius: 50%; background: var(--c); text-indent: 99px; white-space: nowrap; pointer-events: none }
-.pots :checked + span { box-shadow: 0 0 0 3px var(--yellow), 0 0 0 6px var(--ink) }
+.pots :checked + span { box-shadow: 0 0 0 3px var(--turn), 0 0 0 6px var(--ink) }
 .pots :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 8px }
 .pots + p { margin-top: 24px }
 [lang=ja] { white-space: nowrap; font-family: 'Yuji Syuku', 'Hiragino Mincho ProN', serif; font-size: 1.15em }
 html:not(.js) .turn, html:not(.js) #copy { display: none }
 
-footer { background: var(--red); color: #fff }
+footer { background: var(--foot); color: #fff }
 footer .row { min-height: 92vh }
 footer a, footer a:hover { color: #fff; text-decoration-color: #fff }
 footer :focus-visible { outline-color: #fff }
@@ -140,6 +165,9 @@ footer :focus-visible { outline-color: #fff }
 @media (max-width: 760px) {
   body { font-size: 17px }
   header { padding-block: 8px }
+  nav { gap: 12px }
+  nav .dab { margin-right: 4px }
+  #theme { margin-left: -6px }
   nav a[href='#path'], nav a[href='#work'] { display: none }
   .name { height: 54vw; min-height: 170px }
   .row { display: flex; flex-direction: column; align-items: stretch }
